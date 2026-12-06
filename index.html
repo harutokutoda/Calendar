@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Calendar</title>
+<meta name="description" content="A cozy paper-style calendar that keeps your plans in your browser. Built with plain HTML, CSS and JavaScript.">
+<meta name="theme-color" content="#b88b5e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='12' y='18' width='76' height='70' rx='12' fill='%23c8553d'/%3E%3Crect x='12' y='18' width='76' height='24' rx='12' fill='%23a8402c'/%3E%3Ccircle cx='50' cy='66' r='10' fill='%23fbf6ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Caveat:wght@600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="desk">
+  <header class="hello">
+    <p class="hello-date" id="helloDate"></p>
+    <h1 class="hello-title"><span id="greeting">Hello</span><button class="name-btn" id="nameBtn" type="button" title="Tell me your name"></button></h1>
+    <p class="hello-sub" id="helloSub"></p>
+  </header>
+
+  <main class="app">
+    <!-- Calendar page -->
+    <section class="sheet calendar" aria-label="Calendar">
+      <div class="rings" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="toolbar">
+        <h2 id="title" aria-live="polite"></h2>
+        <div class="nav">
+          <button class="btn icon-btn" id="prev" type="button" aria-label="Previous month">&#8249;</button>
+          <button class="btn" id="today" type="button">Today</button>
+          <button class="btn icon-btn" id="next" type="button" aria-label="Next month">&#8250;</button>
+        </div>
+      </div>
+      <div class="weekdays" id="weekdays"></div>
+      <div class="grid" id="grid"></div>
+      <div class="settings">
+        <button class="link-btn" id="weekstart" type="button">Week starts: Sun</button>
+        <button class="link-btn" id="theme" type="button" aria-label="Switch between day and night">Night mode</button>
+      </div>
+    </section>
+
+    <!-- Sticky note panel -->
+    <aside class="sheet note" aria-label="Day details">
+      <div class="tape" aria-hidden="true"></div>
+      <h2 id="selTitle"></h2>
+      <p class="sub" id="selSub"></p>
+      <ul class="events" id="eventList"></ul>
+
+      <form id="form">
+        <h3>Jot something down</h3>
+        <div class="field">
+          <label for="evTitle">What's happening?</label>
+          <input type="text" id="evTitle" maxlength="80" required autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="evTime">What time? <span>(skip for all day)</span></label>
+          <input type="time" id="evTime">
+        </div>
+        <fieldset class="field">
+          <legend>Pick a colour</legend>
+          <div class="colors" id="colors"></div>
+        </fieldset>
+        <button class="btn primary" type="submit">Add to my day</button>
+      </form>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <div class="io">
+      <button class="btn" type="button" id="export">Back up (.json)</button>
+      <button class="btn" type="button" id="exportIcs">Add to phone calendar (.ics)</button>
+      <button class="btn" type="button" id="import">Restore from backup</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+    <p class="io-msg" id="ioMsg" aria-live="polite">Everything stays on this device. Back up now and then so nothing gets lost.</p>
+    <p class="credit">Made by hand with HTML, CSS &amp; JavaScript.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
