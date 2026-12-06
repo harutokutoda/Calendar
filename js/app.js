@@ -333,7 +333,7 @@
   /* ---------- theme ---------- */
   function applyTheme() {
     var t = state.theme;
-    if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    if (!t) t = 'light'; // light by default; the button switches to night mode
     document.documentElement.setAttribute('data-theme', t);
     $('theme').textContent = t === 'dark' ? 'Day mode' : 'Night mode';
   }
